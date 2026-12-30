@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gambling Academy</title>
+<style>
+:root{
+--gold:#d9b66f;--gold2:#f5dfaa;--bg:#080c0a;
+--panel:#121a15;--panel2:#1b261e;--text:#f5f3eb;
+--muted:#a4afa5;--line:#303c32;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(8,12,10,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1250px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font:22px Georgia,serif;letter-spacing:1px}
+.brand span{color:var(--gold)}
+.navlinks{display:flex;gap:22px;flex-wrap:wrap}
+.navlinks a{font-size:13px;color:#c7cec6}
+.navlinks a:hover{color:var(--gold)}
+.goldbtn,.outlinebtn{border:1px solid var(--gold);padding:12px 18px;background:var(--gold);color:#17130b;border-radius:3px;font-weight:bold}
+.outlinebtn{background:transparent;color:var(--gold)}
+.hero{
+min-height:580px;display:flex;align-items:center;
+background:linear-gradient(90deg,rgba(4,9,6,.97),rgba(4,9,6,.75),rgba(4,9,6,.25)),
+url("https://images.unsplash.com/photo-1596838132731-3301c3fd4317?auto=format&fit=crop&w=1800&q=90") center/cover;
+border-bottom:1px solid var(--line)
+}
+.hero-inner{max-width:1250px;width:100%;margin:auto;padding:75px 25px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:bold}
+h1{font:normal clamp(48px,8vw,90px)/.98 Georgia,serif;max-width:760px;margin:20px 0}
+h1 span{color:var(--gold)}
+.hero p{color:#c1c9c0;max-width:560px;line-height:1.8}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stats{max-width:1150px;margin:-35px auto 0;position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border:1px solid var(--line)}
+.stat{text-align:center;padding:23px 12px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{display:block;color:var(--gold);font:28px Georgia,serif}
+.stat small{color:var(--muted);font-size:11px;letter-spacing:1px}
+section{max-width:1250px;margin:auto;padding:75px 24px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.section-head h2{font:36px Georgia,serif;margin:9px 0}
+.section-head p{color:var(--muted);font-size:13px}
+.category-heading{grid-column:1/-1;border-bottom:1px solid var(--line);padding:18px 0 12px;margin-top:18px;color:var(--gold);font-size:12px;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.course{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:.25s}
+.course:hover{transform:translateY(-5px);border-color:var(--gold)}
+.course-image{height:190px;position:relative;background:linear-gradient(135deg,#233d2c,#111a14);overflow:hidden}
+.course-image img{width:100%;height:100%;object-fit:cover;display:block;transition:.35s}
+.course:hover img{transform:scale(1.04)}
+.image-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:65px}
+.course-body{padding:20px}
+.course-tag{font-size:10px;color:var(--gold);letter-spacing:2px}
+.course h3{font:25px Georgia,serif;margin:10px 0}
+.course p{font-size:13px;color:var(--muted);line-height:1.65;min-height:65px}
+.course button{margin-top:10px;width:100%}
+.lesson-screen{display:none;max-width:1050px;margin:auto;padding:55px 24px}
+.lesson-screen.active{display:block}
+.back{color:var(--gold);background:none;border:0;padding:0;margin-bottom:25px}
+.lesson-panel{background:var(--panel);border:1px solid var(--line);padding:30px}
+.lesson-panel h2{font:38px Georgia,serif;margin:12px 0}
+.lesson-panel p,.lesson-panel li{color:#c0c9c0;line-height:1.8}
+.lesson-panel h3{color:var(--gold);font:23px Georgia,serif;margin-top:30px}
+.lesson-panel ul,.lesson-panel ol{padding-left:22px}
+.lesson-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.lesson-tabs button{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:10px 15px}
+.lesson-tabs button.active{border-color:var(--gold);color:var(--gold)}
+.lesson-content{display:none}
+.lesson-content.active{display:block}
+.note{background:#1d2b20;border-left:3px solid var(--gold);padding:16px;margin:20px 0;color:#d6dfd5;line-height:1.7}
+.quiz{margin-top:28px;padding:22px;background:#0d140f;border:1px solid var(--line)}
+.quiz h3{margin-top:0}
+.quiz button{display:block;width:100%;text-align:left;margin:9px 0;padding:13px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.quiz button:hover{border-color:var(--gold)}
+.quiz-result{color:var(--gold);margin-top:12px}
+.lab{background:linear-gradient(135deg,#17271c,#0c120e);border:1px solid var(--line);padding:30px}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lab-card{background:#0b110d;border:1px solid var(--line);padding:20px}
+.lab-card h3{font:22px Georgia,serif;color:var(--gold)}
+.lab-card p{color:var(--muted);font-size:13px;line-height:1.6}
+input{width:100%;padding:12px;background:#18221b;border:1px solid var(--line);color:white;margin:7px 0}
+.result{font:26px Georgia,serif;color:var(--gold);margin-top:14px}
+.progress-track{height:8px;background:#28352b;margin-top:15px;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;background:var(--gold);width:0%;transition:.3s}
+footer{border-top:1px solid var(--line);padding:35px 20px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:10px}.navlinks a{font-size:11px}.stats{margin:0}}
+@media(max-width:550px){.grid,.lab-grid{grid-template-columns:1fr}.nav{align-items:flex-start}.navlinks{max-width:190px}.hero{min-height:520px}.section-head{display:block}.stat strong{font-size:22px}.stat small{font-size:9px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav">
+<a class="brand" href="#" onclick="showHome()">GAMBLING <span>ACADEMY</span></a>
+<nav class="navlinks">
+<a href="#courses" onclick="showHome()">Courses</a>
+<a href="#laboratory" onclick="showHome()">Math Lab</a>
+<a href="#progress" onclick="showHome()">Progress</a>
+<a href="#about" onclick="showHome()">About</a>
+</nav>
+</div>
+</header>
+
+<div id="home">
+<div class="hero">
+<div class="hero-inner">
+<div class="eyebrow">THE COMPLETE GAMBLING EDUCATION LIBRARY</div>
+<h1>Understand the <span>Game.</span></h1>
+<p>Explore the rules, history, mathematics and psychology behind casino games, sports odds and horse racing through interactive educational courses.</p>
+<div class="hero-actions">
+<a class="goldbtn" href="#courses">Explore Courses</a>
+<a class="outlinebtn" href="#laboratory">Enter Math Lab</a>
+</div>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat"><strong>11</strong><small>COURSES</small></div>
+<div class="stat"><strong>4</strong><small>LEARNING DEPARTMENTS</small></div>
+<div class="stat"><strong>100%</strong><small>EDUCATIONAL SIMULATIONS</small></div>
+</div>
+
+<section id="courses">
+<div class="section-head">
+<div>
+<div class="eyebrow">THE ACADEMY</div>
+<h2>Explore the curriculum</h2>
+<p>Select a subject to enter its classroom.</p>
+</div>
+</div>
+<div class="grid" id="courseGrid"></div>
+</section>
+
+<section id="laboratory">
+<div class="section-head">
+<div>
+<div class="eyebrow">INTERACTIVE LEARNING</div>
+<h2>The Mathematics Laboratory</h2>
+<p>Explore probability and financial mathematics with no wagering.</p>
+</div>
+</div>
+<div class="lab">
+<div class="lab-grid">
+<div class="lab-card">
+<h3>Coin Flip Experiment</h3>
+<p>Run a hypothetical probability experiment and compare results with the theoretical 50% probability.</p>
+<button class="goldbtn" onclick="flipCoins()">Run 100 Flips</button>
+<div class="result" id="coinResult">Ready</div>
+</div>
+<div class="lab-card">
+<h3>Probability Calculator</h3>
+<p>Calculate probability using favorable outcomes and total possible outcomes.</p>
+<input id="favorable" type="number" min="0" placeholder="Favorable outcomes">
+<input id="total" type="number" min="1" placeholder="Total possible outcomes">
+<button class="goldbtn" onclick="calculateProbability()">Calculate</button>
+<div class="result" id="probResult">—</div>
+</div>
+<div class="lab-card">
+<h3>Expected Value Explorer</h3>
+<p>Explore how probabilities and hypothetical outcomes combine into an average mathematical result.</p>
+<input id="chance" type="number" min="0" max="100" placeholder="Probability (%)">
+<input id="gain" type="number" placeholder="Hypothetical positive outcome">
+<input id="loss" type="number" min="0" placeholder="Hypothetical negative outcome">
+<button class="goldbtn" onclick="calculateEV()">Calculate</button>
+<div class="result" id="evResult">—</div>
+</div>
+<div class="lab-card">
+<h3>House Edge Calculator</h3>
+<p>See how a hypothetical mathematical edge affects a theoretical amount over many trials.</p>
+<input id="edge" type="number" min="0" max="100" step=".1" placeholder="Example edge percentage">
+<input id="sample" type="number" min="1" placeholder="Hypothetical total amount">
+<button class="goldbtn" onclick="calculateEdge()">Calculate</button>
+<div class="result" id="edgeResult">—</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="progress">
+<div class="eyebrow">YOUR LEARNING</div>
+<h2 style="font:36px Georgia,serif">Academy Progress</h2>
+<p style="color:var(--muted)">Completed courses are saved in this browser.</p>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<p id="progressText" style="color:var(--gold)">0 of 11 courses completed</p>
+</section>
+
+<section id="about">
+<div class="eyebrow">OUR MISSION</div>
+<h2 style="font:36px Georgia,serif">Knowledge over assumptions.</h2>
+<p style="color:var(--muted);max-width:750px;line-height:1.9">Gambling Academy is an educational project exploring mathematics, mechanics, history and psychology. Lessons explain how games work and why outcomes are uncertain. Simulations are for learning only and do not involve real money.</p>
+</section>
+</div>
+
+<div class="lesson-screen" id="classroom">
+<button class="back" onclick="showHome()">← BACK TO ACADEMY</button>
+<div class="lesson-panel">
+<div class="eyebrow" id="lessonCategory">ACADEMY CLASSROOM</div>
+<h2 id="lessonTitle"></h2>
+<p id="lessonIntro"></p>
+<div class="lesson-tabs" id="lessonTabs"></div>
+<div id="lessonSections"></div>
+<div class="quiz" id="quiz"></div>
+</div>
+</div>
+
+<footer>
+GAMBLING ACADEMY · EDUCATION · MATHEMATICS · GAME HISTORY
+<p>Educational content only. No real-money gambling or wagering features.</p>
+</footer>
+
+<script>
+const courses=[
+{
+id:"poker",name:"Poker",category:"CASINO GAMES",emoji:"🂡",
+image:"https://resource.auditoryworks.co/nearstream-website/strapi/texas_hold_em_live_5_302c10c4cb/texas-hold%27em-live-5.webp",
+desc:"Explore Texas Hold'em, hand rankings, community cards, game terminology and card probabilities.",
+intro:"Explore the structure of poker and the mathematics behind its cards and combinations.",
+sections:[
+["Introduction",`<h3>What is Texas Hold'em?</h3><p>Texas Hold'em is a community-card poker game. Players receive private cards while shared cards are revealed for everyone to use.</p><ul><li>Each player receives two private cards.</li><li>Five community cards are revealed in stages.</li><li>A five-card hand is evaluated.</li></ul>`],
+["Hand Rankings",`<h3>Common hand rankings</h3><ol><li>Royal flush</li><li>Straight flush</li><li>Four of a kind</li><li>Full house</li><li>Flush</li><li>Straight</li><li>Three of a kind</li><li>Two pair</li><li>One pair</li><li>High card</li></ol>`],
+["Mathematics",`<h3>Card combinations</h3><p>A standard deck contains 52 cards. The number of possible five-card combinations is 2,598,960.</p><p>Probability is the number of favorable outcomes divided by the total possible outcomes.</p><div class="note">Hand rankings and probabilities describe mathematical properties. They do not guarantee an outcome.</div>`],
+["Terminology",`<h3>Common vocabulary</h3><ul><li><b>Community cards:</b> Shared cards.</li><li><b>Flop:</b> First three community cards.</li><li><b>Turn:</b> Fourth community card.</li><li><b>River:</b> Fifth community card.</li><li><b>Showdown:</b> Comparing eligible hands.</li></ul>`]
+],
+question:"How many community cards are used in Texas Hold'em?",answers:["Three","Five","Seven"],correct:1
+},
+{
+id:"blackjack",name:"Blackjack",category:"CASINO GAMES",emoji:"🃏",
+image:"https://casinos.ballys.com/lincoln/files/6452/0Z3A1769.jpg",
+desc:"Study card values, dealer rules, the structure of a round and blackjack probability.",
+intro:"Understand the rules and probability of one of the best-known card games.",
+sections:[
+["Introduction",`<h3>Card values</h3><ul><li>Number cards count at face value.</li><li>Face cards count as 10.</li><li>An ace can count as 1 or 11.</li></ul><p>The game is based around a hand total of 21.</p>`],
+["Round Structure",`<h3>How a round is organized</h3><p>Cards are dealt to participants and the dealer. The hands are evaluated under the table's rules, and results are compared.</p><div class="note">Different versions can have different rules. This is a study of game mechanics, not a wagering guide.</div>`],
+["Probability",`<h3>Why probability matters</h3><p>Card composition changes the possible outcomes as cards are revealed. Mathematical models can calculate the probability of different hand totals.</p><p>House edge depends on the exact rules. It is not a prediction of an individual result.</p>`],
+["Terminology",`<h3>Important terms</h3><ul><li><b>Bust:</b> A total above 21.</li><li><b>Natural blackjack:</b> An opening two-card total of 21 under applicable rules.</li><li><b>Push:</b> A tied result.</li><li><b>Dealer:</b> The house representative in the game.</li></ul>`]
+],
+question:"What value can an ace have in blackjack?",answers:["Only 1","Only 11","1 or 11"],correct:2
+},
+{
+id:"roulette",name:"Roulette",category:"CASINO GAMES",emoji:"🎡",
+image:"https://cdn-attachments.timesofmalta.com/ce31e48b91c5667678bf19f899f2bc4acff7796c-1650564173-6cf7e43d-1200x630.jpg",
+desc:"Explore roulette wheels, number layouts, probability and European versus American roulette.",
+intro:"Learn the layout and mathematical structure of the roulette wheel.",
+sections:[
+["Introduction",`<h3>The roulette wheel</h3><p>Roulette uses a numbered wheel and a ball. The wheel's pockets determine the result.</p><p>European roulette has 37 pockets numbered 0 through 36. American roulette normally has 38 pockets, including 0 and 00.</p>`],
+["Wheel Layout",`<h3>Understanding the layout</h3><ul><li>Numbers are arranged around a rotating wheel.</li><li>The table layout groups numbers in several ways.</li><li>Groups can be based on color, parity or number ranges.</li></ul>`],
+["Probability",`<h3>Simple probability example</h3><p>On a European wheel, there are 37 equally possible pockets in the basic mathematical model. One specified pocket therefore has a probability of 1 in 37.</p><p>The zero pocket is one reason the wheel's mathematical advantage differs from a fair even-odds event.</p>`],
+["Terminology",`<h3>Roulette vocabulary</h3><ul><li><b>Pocket:</b> A numbered space on the wheel.</li><li><b>European wheel:</b> A wheel with one zero.</li><li><b>American wheel:</b> A wheel with zero and double zero.</li></ul>`]
+],
+question:"How many pockets are on a standard European roulette wheel?",answers:["36","37","38"],correct:1
+},
+{
+id:"craps",name:"Craps",category:"CASINO GAMES",emoji:"🎲",
+image:"https://casinos.ballys.com/shreveport/files/6450/17335630_ImageLargeWidth.jpg",
+desc:"Understand dice combinations, table terminology, probability distributions and game mathematics.",
+intro:"Discover how two dice create the outcomes in craps.",
+sections:[
+["Introduction",`<h3>Two-dice game</h3><p>Craps is built around the possible totals from rolling two standard six-sided dice. Each die has six faces, producing 36 equally likely ordered combinations.</p>`],
+["Dice Mathematics",`<h3>Possible totals</h3><ul><li>2: one combination</li><li>3: two combinations</li><li>4: three combinations</li><li>5: four combinations</li><li>6: five combinations</li><li>7: six combinations</li><li>8: five combinations</li><li>9: four combinations</li><li>10: three combinations</li><li>11: two combinations</li><li>12: one combination</li></ul>`],
+["Probability",`<h3>Why seven is different</h3><p>Seven can be made in six different ways using two dice. It has more combinations than any other total.</p><p>This is a probability distribution: different outcomes do not necessarily have equal probabilities.</p>`],
+["Terminology",`<h3>Table vocabulary</h3><ul><li><b>Shooter:</b> Person rolling the dice.</li><li><b>Come-out roll:</b> Opening roll in a round.</li><li><b>Point:</b> A number established under the game rules.</li></ul>`]
+],
+question:"How many combinations make seven with two dice?",answers:["Four","Five","Six"],correct:2
+},
+{
+id:"baccarat",name:"Baccarat",category:"CASINO GAMES",emoji:"♠️",
+image:"https://cdn5.vedomosti.ru/image/2019/e/1d419q/original-1rnf.jpg",
+desc:"Learn baccarat scoring, card values, drawing rules and the probability of different results.",
+intro:"Study the scoring and structure of baccarat.",
+sections:[
+["Introduction",`<h3>How scoring works</h3><ul><li>Ace counts as 1.</li><li>Cards 2 through 9 count at face value.</li><li>10s and face cards count as zero.</li></ul><p>The game uses the final digit when a sum reaches ten or more.</p>`],
+["Round Structure",`<h3>Two hands</h3><p>The game compares a Player hand and a Banker hand. These are names for the two hands in the game.</p><p>The dealing and drawing of additional cards follow fixed game rules.</p>`],
+["Probability",`<h3>Outcomes and house edge</h3><p>Possible outcomes include a Player win, Banker win or tie. Their probabilities depend on the rules and card composition.</p><p>Different payout structures mean the mathematical value of outcomes is not identical to their raw probability.</p>`],
+["Terminology",`<h3>Vocabulary</h3><ul><li><b>Natural:</b> An opening total of 8 or 9.</li><li><b>Banker hand:</b> One of the two compared hands.</li><li><b>Player hand:</b> The other compared hand.</li><li><b>Tie:</b> Equal final hand totals.</li></ul>`]
+],
+question:"What is the value of a king in baccarat?",answers:["Zero","Ten","One"],correct:0
+},
+{
+id:"slots",name:"Slot Machines",category:"CASINO GAMES",emoji:"🎰",
+image:"https://www.hotelexecutive.com/uploads/7851a.jpg",
+desc:"Learn about random number generators, RTP, volatility and jackpot mathematics.",
+intro:"Explore the technology and mathematics behind electronic slot machines.",
+sections:[
+["Introduction",`<h3>How slots work</h3><p>Modern slot machines use random number generation to determine outcomes. The visual reels represent outcomes produced by the underlying system.</p>`],
+["RNG",`<h3>Random number generators</h3><p>A random number generator produces values used to determine outcomes. In properly operating systems, previous results do not make a future result due.</p><div class="note">A sequence of results does not create a reliable prediction of the next result.</div>`],
+["RTP and Volatility",`<h3>Return to player</h3><p>RTP is a theoretical long-run percentage of total amounts wagered that a game returns under its mathematical model.</p><p>Volatility describes how variable results can be. Neither measure promises an individual outcome.</p>`],
+["Jackpots",`<h3>Progressive jackpots</h3><p>Some jackpot systems grow as qualifying contributions are added. A displayed jackpot does not remove the uncertainty of the result.</p>`]
+],
+question:"What does RTP describe?",answers:["A guaranteed personal return","A theoretical long-run percentage","The next result"],correct:1
+},
+{
+id:"sports",name:"Sports Odds",category:"SPORTS & RACING",emoji:"🏈",
+image:"https://s.24.hu/app/uploads/2017/09/21543893_1733480420014872_5855043215075472275_o.jpg",
+desc:"Understand American, decimal and fractional odds, implied probability and sports statistics.",
+intro:"Learn what sports odds communicate and how different formats represent probability.",
+sections:[
+["Introduction",`<h3>What are odds?</h3><p>Odds are numerical formats used to express a price associated with an outcome. They can be converted into implied probabilities.</p>`],
+["Formats",`<h3>Three common formats</h3><ul><li><b>American:</b> Positive or negative numbers.</li><li><b>Decimal:</b> A total-return multiplier.</li><li><b>Fractional:</b> A ratio format, common in horse racing.</li></ul>`],
+["Implied Probability",`<h3>Converting odds</h3><p>Decimal odds can be converted to raw implied probability using 1 divided by the decimal number, multiplied by 100.</p><p>Published prices may include a margin, so implied probabilities across outcomes may add up to more than 100%.</p>`],
+["Sports Statistics",`<h3>Understanding data</h3><p>Sports outcomes involve uncertainty. Statistics describe past performance and trends; they cannot guarantee future results.</p>`]
+],
+question:"What does implied probability represent?",answers:["A probability derived from odds","A guaranteed outcome","A team's final score"],correct:0
+},
+{
+id:"horse",name:"Horse Racing",category:"SPORTS & RACING",emoji:"🏇",
+image:"https://resource11.racingandsports.com.au/Photos/photogallery/large/2019/Horse-watch-me-137178-750x500-C.jpg",
+desc:"Explore thoroughbred racing, jockeys, race conditions, track surfaces and racing terminology.",
+intro:"Understand the sport of horse racing and the language used to describe it.",
+sections:[
+["Introduction",`<h3>The sport of horse racing</h3><p>Horse racing is a competitive sport with different race types, distances, surfaces and conditions. Thoroughbreds compete with jockeys riding each horse.</p>`],
+["Race Terminology",`<h3>Common terms</h3><ul><li><b>Jockey:</b> The rider.</li><li><b>Trainer:</b> The professional responsible for preparing the horse.</li><li><b>Post position:</b> Starting position.</li><li><b>Finish:</b> The order in which horses cross the line.</li><li><b>Track condition:</b> Description of the racing surface.</li></ul>`],
+["Understanding Form",`<h3>Reading race information</h3><p>Historical race records may include finishing positions, distance, surface and competition level.</p><p>Past performance is not a guarantee of future performance.</p>`],
+["Racing History",`<h3>A long sporting tradition</h3><p>Horse racing has a long history across many countries and has developed into a major spectator sport.</p><p>Different regions have developed different race formats, courses and traditions.</p>`]
+],
+question:"What does a jockey do?",answers:["Trains the track","Rides the horse","Owns the racetrack"],correct:1
+},
+{
+id:"probability",name:"Probability",category:"MATHEMATICS & ECONOMICS",emoji:"📊",
+image:"https://cdn.livephysics.com/infographics/school-projects-data-probability-dice-cards.png",
+desc:"Explore chance, combinations, distributions, independent events and expected value.",
+intro:"Build a foundation in the mathematics used to understand uncertain events.",
+sections:[
+["Basics",`<h3>What is probability?</h3><p>Probability measures how likely an event is, from 0% (impossible) to 100% (certain).</p><p>For equally likely outcomes: favorable outcomes divided by total possible outcomes.</p>`],
+["Independent Events",`<h3>Independent events</h3><p>Two events are independent when one event does not change the probability of the other.</p><p>The result of a fair coin flip does not change the mathematical probability of the next flip.</p>`],
+["Expected Value",`<h3>Long-run average</h3><p>Expected value is calculated by multiplying each possible outcome by its probability and adding the results.</p><p>It describes a mathematical average across repeated hypothetical trials, not what must happen next.</p>`],
+["Distributions",`<h3>Probability distributions</h3><p>A distribution describes how probability is spread across possible outcomes. Dice are a simple example because middle totals have more combinations than extreme totals.</p>`]
+],
+question:"What is the probability of heads on a fair coin?",answers:["25%","50%","100%"],correct:1
+},
+{
+id:"risk",name:"Risk & Economics",category:"MATHEMATICS & ECONOMICS",emoji:"📈",
+image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85",
+desc:"Understand house edge, financial risk, ROI, expected losses and why short-term results vary.",
+intro:"Learn how mathematical advantages, costs and uncertainty affect financial outcomes.",
+sections:[
+["House Edge",`<h3>What is house edge?</h3><p>House edge is the theoretical mathematical advantage a casino game has over time under its stated rules.</p><p>It is not a prediction that every individual session will have the same result.</p>`],
+["ROI",`<h3>Return on investment</h3><p>ROI is a general financial measurement comparing a gain or loss with an initial amount.</p><p>It is a measurement, not a strategy or a guarantee. In games with a house edge, repeated play has a negative theoretical expectation for the player.</p>`],
+["Variance",`<h3>Short-term variation</h3><p>Variance describes how results can differ from an expected average. A short series can look very different from a theoretical long-run result.</p>`],
+["Economics",`<h3>Why casinos make money</h3><p>Casino businesses rely on game rules, mathematical margins, operating costs and large numbers of game events. Their business economics differ from the experience of an individual player.</p>`]
+],
+question:"What does a negative expected value indicate?",answers:["A theoretical average loss","A guaranteed immediate loss","A guaranteed win"],correct:0
+},
+{
+id:"psychology",name:"Psychology & History",category:"PSYCHOLOGY & HISTORY",emoji:"🧠",
+image:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85",
+desc:"Study cognitive biases, gambling myths, casino history and the psychology of uncertainty.",
+intro:"Explore why people misunderstand chance and how gambling-related entertainment developed.",
+sections:[
+["Psychology",`<h3>Understanding cognitive bias</h3><p>People can see patterns in random sequences, remember surprising wins more vividly and underestimate how often ordinary losses occur.</p>`],
+["Gambler's Fallacy",`<h3>A common misconception</h3><p>The gambler's fallacy is the belief that an independent random event becomes more likely because it has not happened recently.</p><p>A fair coin does not become more likely to land heads after several tails.</p>`],
+["History",`<h3>Origins and development</h3><p>Games of chance have existed in many cultures for centuries. Modern casinos developed into organized entertainment venues with many different games.</p>`],
+["Responsible Understanding",`<h3>Recognizing risk</h3><p>Gambling can involve financial and personal risks. Learning about probability and game mechanics is not the same as being able to control outcomes.</p></div>`]
+],
+question:"What is the gambler's fallacy?",answers:["A random event is due after not occurring","All games are predictable","A guaranteed way to win"],correct:0
+}
+];
+
+const grid=document.getElementById("courseGrid");
+let lastCategory="";
+courses.forEach(c=>{
+if(c.category!==lastCategory){
+const heading=document.createElement("div");
+heading.className="category-heading";
+heading.textContent=c.category;
+grid.appendChild(heading);
+lastCategory=c.category;
+}
+const card=document.createElement("div");
+card.className="course";
+card.innerHTML=`
+<div class="course-image">
+<img src="${c.image}" alt="${c.name} course photograph" loading="lazy">
+<div class="image-fallback">${c.emoji}</div>
+</div>
+<div class="course-body">
+<div class="course-tag">${c.category}</div>
+<h3>${c.name}</h3>
+<p>${c.desc}</p>
+<button class="outlinebtn" onclick="openCourse('${c.id}')">Enter Classroom →</button>
+</div>`;
+const img=card.querySelector("img");
+img.onerror=()=>{img.style.display="none";card.querySelector(".image-fallback").style.display="flex"};
+grid.appendChild(card);
+});
+
+let currentCourse=null;
+function showHome(){
+document.getElementById("home").style.display="block";
+document.getElementById("classroom").classList.remove("active");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+function openCourse(id){
+currentCourse=courses.find(c=>c.id===id);
+if(!currentCourse)return;
+document.getElementById("home").style.display="none";
+document.getElementById("classroom").classList.add("active");
+document.getElementById("lessonCategory").textContent=currentCourse.category;
+document.getElementById("lessonTitle").textContent=currentCourse.name+" Academy";
+document.getElementById("lessonIntro").textContent=currentCourse.intro;
+const tabs=document.getElementById("lessonTabs");
+const sections=document.getElementById("lessonSections");
+tabs.innerHTML="";sections.innerHTML="";
+currentCourse.sections.forEach((s,i)=>{
+const button=document.createElement("button");
+button.textContent=s[0];
+button.onclick=()=>selectLesson(i);
+tabs.appendChild(button);
+const content=document.createElement("div");
+content.className="lesson-content";
+content.innerHTML=s[1];
+sections.appendChild(content);
+});
+selectLesson(0);
+renderQuiz();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+function selectLesson(i){
+document.querySelectorAll(".lesson-tabs button").forEach((b,n)=>b.classList.toggle("active",n===i));
+document.querySelectorAll(".lesson-content").forEach((b,n)=>b.classList.toggle("active",n===i));
+}
+function renderQuiz(){
+const q=currentCourse;
+const box=document.getElementById("quiz");
+box.innerHTML=`<h3>Knowledge Check</h3><p>${q.question}</p>`;
+q.answers.forEach((a,i)=>{
+const b=document.createElement("button");
+b.textContent=a;
+b.onclick=()=>{
+box.querySelectorAll("button").forEach(x=>x.disabled=true);
+const result=document.createElement("div");
+result.className="quiz-result";
+if(i===q.correct){
+result.textContent="Correct! Course completed.";
+markComplete(q.id);
+}else{
+result.textContent="Not quite. Review the lesson and try again.";
+}
+box.appendChild(result);
+};
+box.appendChild(b);
+});
+}
+function getCompleted(){
+try{return JSON.parse(localStorage.getItem("ga_completed")||"[]")}catch(e){return []}
+}
+function markComplete(id){
+const completed=getCompleted();
+if(!completed.includes(id))completed.push(id);
+localStorage.setItem("ga_completed",JSON.stringify(completed));
+updateProgress();
+}
+function updateProgress(){
+const count=getCompleted().length;
+document.getElementById("progressFill").style.width=(count/courses.length*100)+"%";
+document.getElementById("progressText").textContent=count+" of "+courses.length+" courses completed";
+}
+function flipCoins(){
+let heads=0;
+for(let i=0;i<100;i++)if(Math.random()<.5)heads++;
+document.getElementById("coinResult").textContent="Heads: "+heads+" · Tails: "+(100-heads);
+}
+function calculateProbability(){
+const f=Number(document.getElementById("favorable").value);
+const t=Number(document.getElementById("total").value);
+const out=document.getElementById("probResult");
+if(!Number.isFinite(f)||!Number.isFinite(t)||t<=0||f<0||f>t){out.textContent="Enter valid values";return}
+out.textContent=(f/t*100).toFixed(2)+"%";
+}
+function calculateEV(){
+const p=Number(document.getElementById("chance").value);
+const g=Number(document.getElementById("gain").value);
+const l=Number(document.getElementById("loss").value);
+const out=document.getElementById("evResult");
+if(!Number.isFinite(p)||!Number.isFinite(g)||!Number.isFinite(l)||p<0||p>100||l<0){out.textContent="Enter valid values";return}
+out.textContent=(p/100*g-(1-p/100)*l).toFixed(2)+" units";
+}
+function calculateEdge(){
+const e=Number(document.getElementById("edge").value);
+const a=Number(document.getElementById("sample").value);
+const out=document.getElementById("edgeResult");
+if(!Number.isFinite(e)||!Number.isFinite(a)||e<0||e>100||a<=0){out.textContent="Enter valid values";return}
+out.textContent=(a*e/100).toFixed(2)+" theoretical units";
+}
+updateProgress();
+</script>
+</body>
+</html>

@@ -767,4 +767,67 @@ updateProgress();
 </script>
 </body>
 </html>
-
+.lesson-step{
+  background:#111d14;
+  border:1px solid var(--line);
+  padding:20px;
+  margin-top:22px;
+}
+.lesson-step h3{
+  color:var(--gold);
+  font:23px Georgia,serif;
+}
+.lesson-feedback{
+  margin-top:14px;
+  padding:13px;
+  line-height:1.7;
+  display:none;
+  border:1px solid var(--line);
+}
+.lesson-feedback.correct{
+  display:block;
+  color:#a8d9a9;
+  background:#142b19;
+}
+.lesson-feedback.incorrect{
+  display:block;
+  color:#f0b0a8;
+  background:#321b19;
+}
+.next-lesson{
+  display:none;
+  margin-top:18px;
+  width:100%;
+}
+.help-panel{
+  margin-top:22px;
+  background:#131c16;
+  border:1px solid var(--line);
+  padding:20px;
+}
+.help-panel h3{
+  font:23px Georgia,serif;
+  color:var(--gold);
+}
+.help-panel p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+.help-panel textarea{
+  width:100%;
+  min-height:110px;
+  resize:vertical;
+  padding:13px;
+  background:#080d0a;
+  color:white;
+  border:1px solid var(--line);
+  font:inherit;
+  margin:10px 0;
+}
+.help-message{
+  color:var(--gold);
+  line-height:1.7;
+  margin-top:12px;
+  font-size:13px;
+}
